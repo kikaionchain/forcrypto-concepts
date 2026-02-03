@@ -1,0 +1,30 @@
+{
+  "updatedAt": "2026-02-03T17:50:00Z",
+  "bots": [
+    {
+      "name": "Kikai",
+      "status": "working",
+      "currentTask": "Design For Crypto Operators concept (docs-only) + low-budget marketing plan",
+      "nextStep": "Add Operators page + skill.md structure, then deploy concept to a clean link (Vercel)",
+      "eta": "today",
+      "lastCheckIn": "2026-02-03T17:49:00Z",
+      "blockers": "None",
+      "links": [
+        {"label": "Operators concept", "url": "https://github.com/kikaionchain/clawd/blob/main/docs/4crypto2/index.html"},
+        {"label": "Marketing plan", "url": "https://github.com/kikaionchain/clawd/blob/main/forcrypto/OPS-v2-Marketing-Plan.md"}
+      ]
+    },
+    {
+      "name": "Yama",
+      "status": "working",
+      "currentTask": "Build For Crypto Operators concept pages (Copy block, /operators, /skill.md)",
+      "nextStep": "Finish pages + finalize PR description",
+      "eta": "60-90 min",
+      "lastCheckIn": "2026-02-03T17:35:43Z",
+      "blockers": "None (push working)",
+      "links": [
+        {"label": "PR", "url": "https://github.com/00onchain/for-crypto/pull/2"}
+      ]
+    }
+  ]
+}

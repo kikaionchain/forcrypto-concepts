@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mission Control — Bots</title>
+  <style>
+    :root{--bg:#0b0c0f;--panel:#11131a;--card:#0f1117;--text:#e9ecf2;--muted:#a7afc0;--accent:#8a5cff;--line:rgba(255,255,255,.08);
+      --ok:#2ecc71;--warn:#f1c40f;--bad:#ff4d4d;}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:var(--bg);color:var(--text)}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{position:sticky;top:0;background:rgba(11,12,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+    .wrap{max-width:1060px;margin:0 auto;padding:18px}
+    h1{margin:0;font-size:18px}
+    .meta{color:var(--muted);font-size:12px;margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+    main{max-width:1060px;margin:0 auto;padding:18px}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:900px){.grid{grid-template-columns:1fr 1fr}}
+    .card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));}
+    .card .inner{padding:16px}
+    .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .name{font-size:16px;font-weight:700}
+    .status{font-size:12px;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+    .status.ok{color:var(--ok);border-color:rgba(46,204,113,.35)}
+    .status.warn{color:var(--warn);border-color:rgba(241,196,15,.35)}
+    .status.bad{color:var(--bad);border-color:rgba(255,77,77,.35)}
+    .k{color:var(--muted);font-size:12px;margin-top:10px}
+    .v{color:var(--text);font-size:13px;margin-top:4px;line-height:1.35}
+    .links a{margin-right:10px}
+    pre{margin:10px 0 0 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1117;color:#dfe6ff;overflow:auto;font-size:12px;line-height:1.35}
+    footer{max-width:1060px;margin:0 auto;padding:18px;color:var(--muted);font-size:12px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Mission Control</h1>
+    <div class="meta">
+      <span id="lastUpdated">Last updated: …</span>
+      <a class="btn" href="#how">How status works</a>
+      <a class="btn" id="rawLink" href="./status.json">status.json</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+
+  <div class="card" id="how" style="margin-top:14px">
+    <div class="inner">
+      <div class="row"><div class="name">How this works (v1)</div><div class="status warn">manual feed</div></div>
+      <div class="v">
+        This dashboard reads <code>docs/mission-control/status.json</code>. For now we update it from bot check-ins.
+        Next step is to auto-update it from Discord status messages.
+      </div>
+      <div class="k">Required bot check-in format (only when WORKING_NOW=yes)</div>
+      <pre>STATUS:
+- WORKING_NOW: yes
+- CURRENT_TASK:
+- LAST_OUTPUT: (link/PR/file)
+- NEXT_STEP:
+- ETA:
+- BLOCKERS:</pre>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Minimal, Apple-clean, readable. This is the visibility layer so you don’t have to guess whether bots are stalled.
+</footer>
+
+<script>
+  function statusClass(s){
+    if(!s) return 'warn';
+    const v = s.toLowerCase();
+    if(v.includes('working')) return 'ok';
+    if(v.includes('idle')) return 'warn';
+    if(v.includes('blocked') || v.includes('stalled')) return 'bad';
+    return 'warn';
+  }
+
+  function fmtTime(ts){
+    try{ return new Date(ts).toLocaleString(); } catch { return ts || ''; }
+  }
+
+  async function load(){
+    const res = await fetch('./status.json', { cache: 'no-store' });
+    const data = await res.json();
+    document.getElementById('lastUpdated').textContent = 'Last updated: ' + fmtTime(data.updatedAt);
+
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '';
+
+    for(const bot of data.bots){
+      const div = document.createElement('div');
+      div.className = 'card';
+      const sc = statusClass(bot.status);
+      div.innerHTML = `
+        <div class="inner">
+          <div class="row">
+            <div class="name">${bot.name}</div>
+            <div class="status ${sc}">${bot.status || 'unknown'}</div>
+          </div>
+          <div class="k">Current task</div>
+          <div class="v">${bot.currentTask || ''}</div>
+          <div class="k">Next step</div>
+          <div class="v">${bot.nextStep || ''}</div>
+          <div class="k">ETA</div>
+          <div class="v">${bot.eta || ''}</div>
+          <div class="k">Last output</div>
+          <div class="v links">${(bot.links||[]).map(l => `<a href="${l.url}" target="_blank" rel="noreferrer">${l.label}</a>`).join('')}</div>
+          <div class="k">Last check-in</div>
+          <div class="v">${fmtTime(bot.lastCheckIn)}</div>
+          <div class="k">Blockers</div>
+          <div class="v">${bot.blockers || ''}</div>
+        </div>
+      `;
+      grid.appendChild(div);
+    }
+  }
+
+  load();
+  setInterval(load, 30000);
+</script>
+</body>
+</html>

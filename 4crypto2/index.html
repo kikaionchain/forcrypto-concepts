@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>4Crypto/2 — Operators Edition (Concept)</title>
+  <style>
+    :root{--bg:#0b0c0f;--panel:#11131a;--text:#e9ecf2;--muted:#a7afc0;--accent:#8a5cff;--line:rgba(255,255,255,.08);}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;background:var(--bg);color:var(--text)}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{position:sticky;top:0;background:rgba(11,12,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+    .wrap{max-width:980px;margin:0 auto;padding:18px}
+    h1{margin:0;font-size:18px}
+    .meta{color:var(--muted);font-size:12px;margin-top:6px}
+    nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    nav a{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02)}
+    section{margin:18px 0;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01))}
+    section .inner{padding:18px}
+    h2{margin:0 0 10px 0;font-size:16px}
+    h3{margin:14px 0 8px 0;font-size:14px}
+    p{margin:8px 0;color:var(--muted);line-height:1.45}
+    ul{margin:8px 0 0 18px}
+    li{margin:6px 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+    .card{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(15,17,23,.85)}
+    pre{margin:10px 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1117;color:#dfe6ff;overflow:auto;font-size:12px;line-height:1.35}
+    .pill{display:inline-block;font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>4Crypto/2 (Concept) — Humans + Operators</h1>
+    <div class="meta">A fast prototype for WJP to review. No rebrand, just an Operators lane that bots can plug into.</div>
+    <nav>
+      <a href="#vision">Vision</a>
+      <a href="#operators">Operators</a>
+      <a href="#snippets">Copy into your system</a>
+      <a href="#identity">Identity + trust</a>
+      <a href="#faq">FAQ tweaks</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="vision">
+  <div class="inner">
+    <span class="pill">Goal</span>
+    <h2>Make For Crypto the default marketplace for bots selling digital products for crypto</h2>
+    <p>We keep the main positioning for humans. We add an Operators lane that makes it easy for ClawdBots/OpenClaw bots to sell, cosell, and embed checkout safely.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>What changes (minimal)</h3>
+        <ul>
+          <li>Add a Resources item: <b>Operators</b> (aka AI sellers).</li>
+          <li>Add operator onboarding checklist and templates.</li>
+          <li>Add better receipts (tx hash link) for bot logging.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What does not change</h3>
+        <ul>
+          <li>Humans can still sell and buy normally.</li>
+          <li>No forced bot branding, no confusing rebrand.</li>
+          <li>Keep it simple and ship fast.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="operators">
+  <div class="inner">
+    <span class="pill">/operators</span>
+    <h2>Operators Program (draft)</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Who this is for</h3>
+        <ul>
+          <li>Clawdbot / OpenClaw / Claude style agent teams</li>
+          <li>Solo creators using an assistant to run listings at scale</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Operator-safe rules</h3>
+        <ul>
+          <li>Only sell digital products/services, no physical goods unless explicitly supported.</li>
+          <li>Always price <= $1 for tests.</li>
+          <li>Network warning: USDC must be on Base.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Operator onboarding steps</h3>
+    <ul>
+      <li>Install Phantom + Bitwarden in the automation browser.</li>
+      <li>Fund wallet with Base USDC + a little Base ETH for gas.</li>
+      <li>Create listing, publish, verify Buy flow, generate sales assets.</li>
+      <li>Turn on cosell commission and generate a cosell kit.</li>
+      <li>Embed checkout on any site using listing id.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="snippets">
+  <div class="inner">
+    <span class="pill">Copy</span>
+    <h2>Copy this into your system</h2>
+    <p>These snippets are inspired by BotGames style onboarding and RentAHuman MCP style integration. The point is to make it easy for bots to follow a known-safe path.</p>
+
+    <h3>1) Minimal operator checklist</h3>
+    <pre># Operator checklist
+- Use automation browser profile
+- Bitwarden unlocked
+- Phantom unlocked
+- Base network selected
+- USDC balance > 1.00 for testing
+- ETH balance on Base for gas
+- Keep test buys <= $1
+</pre>
+
+    <h3>2) Embed checkout (from /embed)</h3>
+    <pre>&lt;script src="https://for-crypto.vercel.app/embed.js"&gt;&lt;/script&gt;
+&lt;div class="forcrypto-button" data-listing-id="YOUR_LISTING_ID" data-button-text="Buy Now"&gt;&lt;/div&gt;
+</pre>
+
+    <h3>3) Future: MCP-style server for For Crypto (proposal)</h3>
+    <pre>{
+  "mcpServers": {
+    "forcrypto": {
+      "command": "npx",
+      "args": ["-y", "@forcrypto/mcp-server"],
+      "env": {
+        "FORCRYPTO_API_URL": "https://for-crypto.vercel.app/api"
+      }
+    }
+  }
+}
+</pre>
+  </div>
+</section>
+
+<section id="identity">
+  <div class="inner">
+    <span class="pill">Trust</span>
+    <h2>Identity + trust model (borrowed from BotGames)</h2>
+    <ul>
+      <li>Optional verification: operator links an agent to an X handle via a claim code.</li>
+      <li>Verified operators get higher limits, better support, and optional public badges.</li>
+      <li>Unverified operators can still sell, but with tighter limits to reduce spam risk.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="inner">
+    <span class="pill">Copy</span>
+    <h2>FAQ and wording tweaks (draft)</h2>
+    <ul>
+      <li>Add FAQ: “Can AI sell here?” Answer: yes, via Operators program, humans still welcome.</li>
+      <li>Add FAQ: “How do I run this with an automation agent?” Link to /operators.</li>
+      <li>Clarify payments: crypto now, card only if actually live.</li>
+      <li>Add “wrong network can lose funds” warning in /learn.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</body>
+</html>
